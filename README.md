@@ -103,7 +103,7 @@ Within each pass, the pipeline:
 5. Generates all figures and tables
 6. Produces alternative specification robustness checks
 
-**Note on BERT Topics:** Pre-computed BERT topic assignments (`data/processed/bert_topics_assigned.csv`) are included for convenience and used by default. To regenerate from scratch, delete this file and run the Python script manually before calling `run_all.R`:
+**Note on BERT Topics:** The BERT topics reported in the paper are the saved assignments in `data/processed/bert_topics_assigned.csv`, which `run_all.R` uses by default. Use this file to replicate the published results. Rerunning the BERT script will not reproduce these topics exactly, because BERTopic results vary across library versions and machines. In a November 2026 check, a rerun produced fewer topics but the same Table 2 conclusions (a significant topic effect and no year effect). The folder `data/processed/bert_topic_model/` comes from a different run and is not the model behind Table 1. To regenerate topics anyway, delete the saved file and run the Python script before calling `run_all.R`:
 
 ```bash
 python code/02_bert_topic_model.py
@@ -136,7 +136,7 @@ Combines 2006-2020 and 2021-2024 resolution data, standardizes country names, an
 python code/02_bert_topic_model.py
 ```
 
-Runs BERTopic to classify resolutions into data-driven topics. UMAP is fitted once; the script then performs a grid search over `min_cluster_size` ∈ {30, 40, 50} × k ∈ 3–15. For each `min_cluster_size`, HDBSCAN is refitted and BERTopic is evaluated across the k range. The `(min_cluster_size, k)` combination maximizing silhouette score (computed on the shared UMAP space) is selected as the final model.
+Runs BERTopic to classify resolutions into data-driven topics. UMAP is fitted once; the script then performs a grid search over `min_cluster_size` ∈ {30, 50} × k ∈ 3–29. For each `min_cluster_size`, HDBSCAN is refitted and BERTopic is evaluated across the k range. The `(min_cluster_size, k)` combination maximizing silhouette score (computed on the shared UMAP space) is selected as the final model.
 
 **Inputs:** `data/raw/bert_topic_model_data_original.csv`
 **Outputs:** `data/processed/bert_topics_assigned.csv`, `data/processed/bert_topic_tfidf_labels.csv`, `output/models/bert_topic_model/`
