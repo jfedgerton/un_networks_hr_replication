@@ -92,7 +92,9 @@ Rscript run_all.R
 This will run the full analysis **twice**:
 
 1. **Pass 1 (2006–2020):** Analysis only including 2006-2020. Results are archived to `output/run_2020/`.
-2. **Pass 2 (2006–2024):** Extended analysis including all 2006–2024 resolutions. Results are saved to `output/` (main).
+2. **Pass 2 (2006–2024):** Extended analysis including all 2006–2024 resolutions. Results are saved to `output/` (main). **This 2006–2024 pass is the analysis reported in the published article (Network Science 2026).**
+
+**Reproducibility:** Louvain and Infomap community detection are randomized in igraph. As of December 2026, `set.seed(123)` is set immediately before every community-detection call (`code/04_network_analysis.R`, `code/07_alternative_specs.R`, `utils/network_functions.R`), so repeated runs give identical modularity scores, Table 2 and Tukey results. Published values were produced without a seed. Across 30 unseeded runs, the Table 2 topic F ranged 14.9–15.0 (expert) and 22.7–22.9 (BERT), and all Tukey significance calls were unchanged. The ISR-PSE membership table keeps its original `set.seed(42)` so it matches the published table.
 
 Within each pass, the pipeline:
 

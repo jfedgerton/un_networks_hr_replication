@@ -78,6 +78,7 @@ detect_modularity <- function(g, algorithm) {
   norm_w <- igraph::E(g)$weight / max_w
 
   tryCatch({
+    set.seed(123)  # reproducible community detection (Louvain/Infomap are randomized)
     comm <- switch(algorithm,
       louvain     = igraph::cluster_louvain(g, weights = norm_w),
       infomap     = igraph::cluster_infomap(g, e.weights = norm_w),

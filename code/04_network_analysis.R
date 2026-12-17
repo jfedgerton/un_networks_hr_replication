@@ -86,6 +86,7 @@ compute_network_metrics <- function(network_list, coding_type) {
     # -----------------------------------------------------------
     communities <- tryCatch({
       norm_weights <- igraph::E(g)$weight / max(igraph::E(g)$weight)
+      set.seed(123)  # reproducible community detection (Louvain/Infomap are randomized)
       igraph::cluster_louvain(g, weights = norm_weights)
     }, error = function(e) {
       NULL
@@ -251,6 +252,7 @@ compute_alternative_metrics <- function(network_list, coding_type) {
     # Infomap algorithm
     # Information-theoretic approach using random walks
     im_comm <- tryCatch({
+      set.seed(123)  # reproducible community detection (Louvain/Infomap are randomized)
       igraph::cluster_infomap(g, e.weights = norm_weights)
     }, error = function(e) NULL)
 

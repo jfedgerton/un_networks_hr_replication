@@ -77,6 +77,7 @@ detect_communities <- function(g, method = "louvain") {
   }
 
   comm <- tryCatch({
+    set.seed(123)  # reproducible community detection (Louvain/Infomap are randomized)
     switch(method,
            louvain = cluster_louvain(g, weights = E(g)$weight),
            fast_greedy = cluster_fast_greedy(g, weights = E(g)$weight),
